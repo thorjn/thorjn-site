@@ -365,7 +365,7 @@ const playlists = {
     BlackBird: {
         title: "Black Bird",
         type: "single",
-        artwork: "site_audio/thorjn_audios/Black Bird (Calling Dew) Master 1.wav",
+        artwork: "site_images/album_artworks/calling dew art 1.png",
         releaseDate: "31.03.2023",
         description: "",
         tracks: [

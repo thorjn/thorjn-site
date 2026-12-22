@@ -79,11 +79,9 @@ z-index: -2;
 
 /* ANNOUNCEMENT TICKER */
 
-/* ANNOUNCEMENT TICKER */
-
 .announcement-bar {
     position: fixed;
-    top: 0; /* JavaScript will override this */
+    top: 0; 
     left: 0;
 
     width: 100%;
@@ -353,6 +351,8 @@ z-index: -2;
 .about-content p {
     margin-bottom: 20px;
     font-size: larger;
+    line-height: 0.75;
+    letter-spacing: 1px;
 }
 
 .about-links, 
