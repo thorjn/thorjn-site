@@ -1,14 +1,21 @@
 
 
+
 function keepWindowOnScreen(windowElement) {
 
-    const menuBarHeight = 2;
+    const announcementBar = document.querySelector(".announcement-bar");
 
-    const maxLeft =
-        window.innerWidth - windowElement.offsetWidth;
+    const minTop = announcementBar.getBoundingClientRect().bottom + 2;
 
-    const maxTop =
-        window.innerHeight - windowElement.offsetHeight;
+    const maxLeft = Math.max(
+        0,
+        window.innerWidth - windowElement.offsetWidth
+    );
+
+    const maxTop = Math.max(
+        minTop,
+        window.innerHeight - windowElement.offsetHeight
+    );
 
     const newLeft = Math.min(
         Math.max(windowElement.offsetLeft, 0),
@@ -16,7 +23,7 @@ function keepWindowOnScreen(windowElement) {
     );
 
     const newTop = Math.min(
-        Math.max(windowElement.offsetTop, menuBarHeight),
+        Math.max(windowElement.offsetTop, minTop),
         maxTop
     );
 
@@ -438,7 +445,7 @@ let trackTitles = playlists[activePlaylist].titles;
 let currentTrack = 0;
 let playedTracks = [];
 
-/* AUDIO */
+/* AUDIO & DECLARATIONS */
 
 const audio = document.getElementById("audio");
 
@@ -711,7 +718,7 @@ function playRandomTrack() {
     playButton.textContent = "❚❚";
 }
 
-/* AUTOMATIC NEXT TRACK */
+/* AUTOPLAY */
 
 audio.addEventListener("ended", function() {
 
@@ -1094,9 +1101,6 @@ muteButton.addEventListener("click", function() {
 
 updateVolumeDisplay();
 
-
-
-
 /* RESIZING */
 
 const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -1303,9 +1307,26 @@ const siteHeader = document.querySelector(".site-header");
 const announcementBar = document.querySelector(".announcement-bar");
 
 function positionAnnouncementBar() {
+
     announcementBar.style.top = siteHeader.offsetHeight + "px";
+
+}
+
+function updateWindowBoundaries() {
+
+    if (isMobile) return;
+
+    keepWindowOnScreen(player);
+    keepWindowOnScreen(artworkWindow);
+
 }
 
 positionAnnouncementBar();
-window.addEventListener("resize", positionAnnouncementBar);
+
+window.addEventListener("resize", function() {
+
+    positionAnnouncementBar();
+    updateWindowBoundaries();
+
+});
 

@@ -125,7 +125,7 @@ z-index: -2;
     background-size: 200% 100%;
     animation: rainbow-shift 8s linear infinite;
 
-    z-index: 2001;
+    z-index: 20001;
 }
 
 .announcement-track {
@@ -171,7 +171,7 @@ z-index: -2;
     align-items: center;
 
     width: 100%;
-    z-index: 2000;
+    z-index: 20000;
 
     background-image: url('site_images/tile-test3.png');
     background-position: center;
