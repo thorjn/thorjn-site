@@ -1308,7 +1308,11 @@ const announcementBar = document.querySelector(".announcement-bar");
 
 function positionAnnouncementBar() {
 
-    announcementBar.style.top = siteHeader.offsetHeight + "px";
+    const headerHeight = siteHeader.getBoundingClientRect().height;
+
+    announcementBar.style.top = headerHeight + "px";
+
+    announcementBar.classList.add("is-positioned");
 
 }
 
@@ -1321,7 +1325,22 @@ function updateWindowBoundaries() {
 
 }
 
-positionAnnouncementBar();
+const logoImages = siteHeader.querySelectorAll("img");
+
+Promise.all(
+    Array.from(logoImages).map(img => {
+        if (img.complete) return Promise.resolve();
+
+        return new Promise(resolve => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+        });
+    })
+).then(positionAnnouncementBar);
+
+const headerObserver = new ResizeObserver(positionAnnouncementBar);
+
+headerObserver.observe(siteHeader);
 
 window.addEventListener("resize", function() {
 
@@ -1329,4 +1348,3 @@ window.addEventListener("resize", function() {
     updateWindowBoundaries();
 
 });
-

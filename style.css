@@ -126,6 +126,12 @@ z-index: -2;
     animation: rainbow-shift 8s linear infinite;
 
     z-index: 20001;
+
+    visibility: hidden;
+}
+
+.announcement-bar.is-positioned {
+    visibility: visible;
 }
 
 .announcement-track {
