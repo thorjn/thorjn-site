@@ -490,6 +490,7 @@ z-index: -2;
 
 .player-header {
     position: relative;
+    z-index: 10002;
     height: 22px;
     padding-left: 10px;
     -webkit-backdrop-filter: blur(20px);
@@ -533,7 +534,14 @@ z-index: -2;
     display: flex;
     align-items: flex-start;
 
-    z-index: 10000;
+    z-index: 10002;
+    isolation: isolate;
+}
+
+.playlist-menu,
+.track-menu {
+    position: relative;
+    z-index: 10003;
 }
 
 /* PLAYLIST MENU */
@@ -772,6 +780,7 @@ z-index: -2;
     cursor: pointer;
 
     box-sizing: border-box;
+    
     
 }
 
@@ -1434,6 +1443,7 @@ z-index: -2;
         left: auto;
         right: 0;
         top: 100%;
+        z-index: 10002;
     }
 
 }
