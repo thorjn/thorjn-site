@@ -114,6 +114,20 @@ const releasePlaylists = {
     folder: "doors 0 FULL MIXTAPE"
 },
 
+AttheMouth: {
+        tracks: [
+            "01_At the Mouth.wav",
+            "02_Ccreo.wav",
+            "03_The Outline.wav"
+        ],
+        titles: [
+            "At the Mouth",
+            "Ccreo",
+            "The Outline"
+        ],
+        folder: "At the Mouth"
+    },
+
     twothousandandseven: {
         tracks: [
             "01_Organs.wav",

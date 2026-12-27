@@ -1303,6 +1303,174 @@ document.addEventListener("mouseup", function() {
 
 });
 
+/* VIDEO WINDOW */
+
+const videoWindow = document.getElementById("videoWindow");
+const videoDragHandle = document.getElementById("videoDragHandle");
+const videoResizeHandle = document.getElementById("videoResizeHandle");
+const videoWindowTitle = document.getElementById("videoWindowTitle");
+
+const youtubeVideoId = "FRVYjUcONeQ";
+
+let youtubePlayer;
+
+
+/* LOAD YOUTUBE IFRAME API */
+
+window.onYouTubeIframeAPIReady = function() {
+
+    youtubePlayer = new YT.Player("youtubePlayer", {
+        videoId: youtubeVideoId,
+
+        playerVars: {
+            playsinline: 1,
+            rel: 0
+        },
+
+        events: {
+            onReady: function(event) {
+
+                const videoTitle = event.target.getVideoData().title;
+
+                if (videoTitle) {
+                    videoWindowTitle.textContent =
+                        "Featured Video: " + videoTitle;
+                } else {
+                    videoWindowTitle.textContent =
+                        "Featured Video";
+                }
+
+            }
+        }
+    });
+
+};
+
+const youtubeScript = document.createElement("script");
+
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(youtubeScript);
+
+
+/* INITIAL VIDEO WINDOW POSITION */
+
+if (!isMobile) {
+
+    videoWindow.style.left =
+        (player.offsetLeft + player.offsetWidth + 15) + "px";
+
+    videoWindow.style.top = player.offsetTop + "px";
+    keepWindowOnScreen(videoWindow);
+
+}
+
+
+/* VIDEO WINDOW DRAGGING */
+
+let isVideoDragging = false;
+
+let videoOffsetX = 0;
+let videoOffsetY = 0;
+
+videoDragHandle.addEventListener("mousedown", function(event) {
+
+    if (isMobile) return;
+
+    isVideoDragging = true;
+
+    const rect = videoWindow.getBoundingClientRect();
+
+    videoOffsetX = event.clientX - rect.left;
+    videoOffsetY = event.clientY - rect.top;
+
+});
+
+document.addEventListener("mousemove", function(event) {
+
+    if (!isVideoDragging) return;
+
+    videoWindow.style.left =
+        (event.clientX - videoOffsetX) + "px";
+
+    videoWindow.style.top =
+        (event.clientY - videoOffsetY) + "px";
+
+    keepWindowOnScreen(videoWindow);
+
+});
+
+document.addEventListener("mouseup", function() {
+
+    isVideoDragging = false;
+
+});
+
+
+/* VIDEO WINDOW RESIZING */
+
+let isVideoResizing = false;
+
+let videoResizeStartX = 0;
+let videoResizeStartY = 0;
+
+let videoStartWidth = 0;
+let videoStartHeight = 0;
+
+
+videoResizeHandle.addEventListener("pointerdown", function(event) {
+
+    if (isMobile) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    isVideoResizing = true;
+
+    videoResizeHandle.setPointerCapture(event.pointerId);
+
+    videoResizeStartX = event.clientX;
+    videoResizeStartY = event.clientY;
+
+    videoStartWidth = videoWindow.offsetWidth;
+    videoStartHeight = videoWindow.offsetHeight;
+
+});
+
+
+videoResizeHandle.addEventListener("pointermove", function(event) {
+
+    if (!isVideoResizing) return;
+
+    const newWidth = Math.max(
+        220,
+        videoStartWidth + (event.clientX - videoResizeStartX)
+    );
+
+    const newHeight = Math.max(
+        160,
+        videoStartHeight + (event.clientY - videoResizeStartY)
+    );
+
+    videoWindow.style.width = newWidth + "px";
+    videoWindow.style.height = newHeight + "px";
+
+});
+
+
+videoResizeHandle.addEventListener("pointerup", function() {
+
+    isVideoResizing = false;
+
+});
+
+
+videoResizeHandle.addEventListener("pointercancel", function() {
+
+    isVideoResizing = false;
+
+});
+
 const siteHeader = document.querySelector(".site-header");
 const announcementBar = document.querySelector(".announcement-bar");
 
@@ -1322,6 +1490,7 @@ function updateWindowBoundaries() {
 
     keepWindowOnScreen(player);
     keepWindowOnScreen(artworkWindow);
+    keepWindowOnScreen(videoWindow);
 
 }
 
