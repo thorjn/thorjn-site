@@ -1372,6 +1372,9 @@ z-index: -2;
     user-select: none;
     border-bottom: 1px solid #444;
     z-index: 10001;
+    color: white;
+    font-family: 'monaco';
+    font-size: large;
 }
 
 .video-content {

@@ -1334,10 +1334,10 @@ window.onYouTubeIframeAPIReady = function() {
 
                 if (videoTitle) {
                     videoWindowTitle.textContent =
-                        "Featured Video: " + videoTitle;
+                        "Featured: " + videoTitle;
                 } else {
                     videoWindowTitle.textContent =
-                        "Featured Video";
+                        "Featured";
                 }
 
             }
