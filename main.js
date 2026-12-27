@@ -1471,6 +1471,79 @@ videoResizeHandle.addEventListener("pointercancel", function() {
 
 });
 
+/* WINDOW OPEN / CLOSE MENU */
+
+const windowMenuButton = document.getElementById("windowMenuButton");
+const windowMenu = document.getElementById("windowMenu");
+
+const windowMenuOptions = document.querySelectorAll(".window-menu-option");
+const windowCloseButtons = document.querySelectorAll(".window-close-button");
+
+
+/* OPEN MENU TOGGLE */
+
+windowMenuButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    windowMenu.classList.toggle("open");
+
+});
+
+
+/* OPEN WINDOWS */
+
+windowMenuOptions.forEach(function(option) {
+
+    option.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        const windowId = option.dataset.window;
+        const targetWindow = document.getElementById(windowId);
+
+        if (!targetWindow) return;
+
+        targetWindow.classList.remove("window-closed");
+
+        windowMenu.classList.remove("open");
+
+    });
+
+});
+
+
+/* CLOSE WINDOWS */
+
+windowCloseButtons.forEach(function(button) {
+
+    button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const windowId = button.dataset.closeWindow;
+        const targetWindow = document.getElementById(windowId);
+
+        if (!targetWindow) return;
+
+        targetWindow.classList.add("window-closed");
+
+    });
+
+});
+
+
+/* CLOSE OPEN MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (!event.target.closest(".window-menu-wrap")) {
+        windowMenu.classList.remove("open");
+    }
+
+});
+
 const siteHeader = document.querySelector(".site-header");
 const announcementBar = document.querySelector(".announcement-bar");
 

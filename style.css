@@ -167,6 +167,120 @@ z-index: -2;
     to { background-position: 200% 50%; }
 }
 
+/* WINDOW MENU */
+
+.window-menu-wrap {
+    position: absolute;
+    left: 12px;
+    top: 20%;
+    transform: translateY(-50%);
+    z-index: 20002;
+}
+
+.window-menu-button {
+    padding: 3px 6px;
+
+    background: transparent;
+    border: 1px solid #444;
+
+    color: rgb(228, 236, 255);
+    font-family: 'monaco';
+    font-size: large;
+
+    cursor: pointer;
+}
+
+.window-menu-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.window-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 145px;
+
+    display: none;
+
+    background: rgb(25, 25, 25);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid #444;
+    box-sizing: border-box;
+
+    z-index: 20003;
+}
+
+.window-menu.open {
+    display: block;
+}
+
+.window-menu-option {
+    display: block;
+    width: 100%;
+    min-height: 25px;
+
+    padding: 4px 7px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+
+    color: white;
+    font-family: 'monaco';
+    font-size: medium;
+    text-align: left;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.window-menu-option:last-child {
+    border-bottom: none;
+}
+
+.window-menu-option:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* WINDOW CLOSE BUTTONS */
+
+.window-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0 7px 0 0;
+    padding: 0;
+
+    background: transparent;
+    border: 1px solid #444;
+
+    color: white;
+    font-family: 'monaco';
+    font-size: 14px;
+    line-height: 14px;
+
+    cursor: pointer;
+}
+
+.window-close-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.window-closed {
+    display: none !important;
+}
+
+/* SITE HEADER */
+
 .site-header {
     position: fixed;
     top: 0;
@@ -177,7 +291,7 @@ z-index: -2;
     align-items: center;
 
     width: 100%;
-    z-index: 20000;
+    z-index: 20002;
 
     background-image: url('site_images/tile-test3.png');
     background-position: center;
@@ -1088,7 +1202,8 @@ z-index: -2;
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 7px;
 
     font-size: large;
 
@@ -1468,6 +1583,24 @@ z-index: -2;
 
 body.index-page .video-resize-handle {
     display: none;
+}
+
+/* WINDOW MENU - MOBILE */
+
+.window-menu-wrap {
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.window-menu-button {
+    font-size: medium;
+    padding: 3px 5px;
+}
+
+.window-menu {
+    width: 130px;
+    max-width: calc(100vw - 16px);
 }
 
     /* AUDIO PLAYER */

@@ -12,6 +12,30 @@
 
 <header class="site-header">
 
+    <div class="window-menu-wrap">
+
+    <button class="window-menu-button" id="windowMenuButton">
+        open window
+    </button>
+
+    <div class="window-menu" id="windowMenu">
+
+        <button class="window-menu-option" data-window="artworkWindow">
+            artwork
+        </button>
+
+        <button class="window-menu-option" data-window="audioPlayer">
+            audio player
+        </button>
+
+        <button class="window-menu-option" data-window="videoWindow">
+            video
+        </button>
+
+    </div>
+
+</div>
+
     <a href="index.html" class="site-logo">
         <img src="site_images/Thorjn_title2.png" alt="Thorjn" class="logo-main">
         <img src="site_images/Thorjn_title.png" class="logo-hover">
@@ -62,6 +86,7 @@
 <div class="audio-player" id="audioPlayer">
 
     <div class="player-header" id="dragHandle" style="font-size: large;">
+        <button class="window-close-button" data-close-window="audioPlayer">×</button>
         <span class="audio-label">Playlist:</span>
         <span class="playlist-title" id="playlistTitle">doors 0</span>
         <button class="playlist-button" id="playlistButton">▼</button>
@@ -199,7 +224,7 @@
     <!-- TRACK TITLE -->
 
     <div class="track-title" id="trackTitle" style="font-size: medium; cursor: pointer;">
-Nothing Worse
+web_of_veins_and_wires
     </div>
  
 
@@ -283,10 +308,13 @@ Nothing Worse
 
 </div>
 
+<!-- ARTWOROK WINDOW-->
+
 <div class="artwork-window" id="artworkWindow">
 
     <div class="artwork-header" id="artworkDragHandle">
-        <span id="artworkTitle">Nothing Worse</span>
+        <button class="window-close-button" data-close-window="artworkWindow">×</button>
+        <span id="artworkTitle">doors 0</span>
         <span id="artworkTypeBadge" class="release-type-badge"></span>
     </div>
 
@@ -314,6 +342,7 @@ Nothing Worse
 <div class="video-window" id="videoWindow">
 
     <div class="video-header" id="videoDragHandle">
+        <button class="window-close-button" data-close-window="videoWindow">×</button>
         <span id="videoWindowTitle">Featured Video: Loading...</span>
     </div>
 
