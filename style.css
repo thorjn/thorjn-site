@@ -181,13 +181,19 @@ z-index: -2;
     padding: 3px 6px;
 
     background: transparent;
-    border: 1px solid #444;
 
     color: rgb(228, 236, 255);
     font-family: 'monaco';
     font-size: large;
 
     cursor: pointer;
+}
+
+.window-menu-button img {
+    width: 15px;
+    height:auto;
+    background: transparent;
+    
 }
 
 .window-menu-button:hover {
@@ -1597,14 +1603,25 @@ body.index-page .video-resize-handle {
 }
 
 .window-menu-button {
-    font-size: medium;
     padding: 3px 5px;
+    width: 22px;
+    height:auto;
+
+}
+
+.window-menu-button img {
+    width: 10px;
+    height:auto;
+    background: transparent;
+    
 }
 
 .window-menu {
     width: 130px;
     max-width: calc(100vw - 16px);
 }
+
+
 
     /* AUDIO PLAYER */
 
