@@ -88,13 +88,24 @@
     </div>
 </div>
 
+<div style="padding: 5px;"></div>
+
 <section class="discography-section">
 
-    <div class="discography-heading">
-    <img src="site_images/discogbanner.png" alt="discography">
-    </div>
+    <button class="section-toggle" type="button"
+        aria-expanded="true"
+        aria-controls="discography-content">
 
-    <div class="discography-list">
+        <span class="section-arrow">▼</span>
+
+        <!--img src="site_images/discogbanner.png" alt="discography"-->
+        <h3 class="section-banner-title">Selected Discography</h3>
+
+    </button>
+
+    <div class="section-content" id="discography-content">
+
+        <div class="discography-list">
 
     <div class="discography-year">
         2026
@@ -225,6 +236,75 @@
         </div>
 
     </div>
+
+</div>
+
+</section>
+
+<div style="padding: 5px;"></div>
+
+<section class="live-recordings-section">
+
+    <button
+        class="section-toggle"
+        aria-expanded="true"
+        aria-controls="liveRecordingsContent"
+    >
+        <span class="section-arrow">▼</span>
+        <h3 class="section-banner-title">Selected Live Recordings</h3>
+    </button>
+
+    <div class="section-content" id="liveRecordingsContent">
+
+        <div class="discography-list">
+
+        <a
+            class="release-card live-recording-card"
+            href="https://thorjnmusic.bandcamp.com/track/thorjn-live-at-spanners-club-london-21052026"
+            target="_blank"
+            rel="noopener noreferrer">
+        
+            <div class="release-info">
+                <h3>Thorjn - Live at Spanners Club, London 21052026</h3>
+                <span class="release-meta">Spanners Club · London · 2026</span>
+                <p>
+                    For the 'Somewhere Album Tour'
+                </p>
+            </div>
+
+            <div class="release-artwork">
+                <img
+                    src="site_images/thorjn-live-spanners-club-london-21052026.jpg"
+                    alt="Thorjn Live at Spanners Club, London. Photograph by Finn West"
+                >
+            </div>
+        </a>
+
+        <a
+            class="release-card live-recording-card"
+            href="https://thorjnmusic.bandcamp.com/track/thorjn-live-sanctuary-denver-19062025"
+            target="_blank"
+            rel="noopener noreferrer">
+        
+            <div class="release-info">
+                <h3>Thorjn - Live at Sanctuary, Denver 19062025</h3>
+                <span class="release-meta">Sanctuary · Denver · 2025</span>
+                <p>
+                    As part of Upscale Sanctuary Denver summer showcase
+                </p>
+            </div>
+
+            <div class="release-artwork">
+                <img
+                    src="site_images/thorjn-live-sanctuary-denver-19062025.jpg"
+                    alt="Thorjn Live at Sanctuary, Denver"
+                >
+            </div>
+        </a>
+
+    </div>
+
+   </div>
 
 </section>
 
